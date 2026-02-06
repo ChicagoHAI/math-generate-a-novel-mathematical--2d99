@@ -1,0 +1,21 @@
+\section{Limitations and Future Work}
+
+While our results establish important stability properties for time-varying metric spaces, several key limitations should be noted:
+
+1. \textbf{Metric Space Continuity:} Our framework requires the underlying metric space $M(t)$ to be $\delta$-Lipschitz continuous in time. This excludes many practically relevant cases where metric spaces undergo discontinuous changes or sudden transitions. Specifically, for spaces with jump discontinuities at time $t_c$, our bounds $\delta|t_1-t_2|$ become invalid in any neighborhood containing $t_c$.
+
+2. \textbf{Dimensionality Constraints:} The stability constant $K$ in our main theorem grows exponentially with the ambient dimension $d$ of the metric space, as $K \geq C^d$ for some constant $C > 1$. This means that for high-dimensional data, the bounds may become too loose to be practically meaningful.
+
+3. \textbf{Computational Complexity:} While we prove the existence of stability bounds, computing the actual persistent homology for time-varying metric spaces requires solving a sequence of computationally intensive problems. The time complexity scales as $O(n^3)$ for each time step, where $n$ is the number of points, making it impractical for large datasets.
+
+4. \textbf{Parameter Dependence:} Our results rely on careful choice of the scale parameter $\varepsilon$ in the Vietoris-Rips complex construction. The optimal choice of $\varepsilon$ depends on both the local geometry of $M(t)$ and the Lipschitz constant $\delta$, but we do not provide a systematic way to select it.
+
+5. \textbf{Restricted Topology Changes:} The current framework only captures continuous deformations of topology. More general scenarios where the fundamental topological structure changes (e.g., splitting or merging of components) are not fully addressed by our stability bounds.
+
+Future work could address these limitations by:
+\begin{itemize}
+\item Extending the theory to handle piecewise continuous metric spaces with controlled discontinuities
+\item Developing dimension-independent stability bounds for specific classes of metric spaces
+\item Investigating efficient computational approaches for time-varying persistent homology
+\item Establishing adaptive methods for parameter selection
+\end{itemize}

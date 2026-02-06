@@ -1,0 +1,43 @@
+\section{Methodology}
+
+Our approach combines techniques from metric geometry, category theory, and computational topology to establish stability bounds for time-varying persistent homology. We proceed through several key steps, building up from fundamental lemmas to the main theorem.
+
+First, we establish that Lipschitz continuity of the metric variation preserves proximity between simplicial complexes:
+
+\begin{lemma}[Proximity Preservation]
+Let $M(t)$ be a $\lambda$-Lipschitz time-varying metric space. For any times $t_1,t_2$ and scale parameter $\epsilon$, the simplicial complexes $X_\epsilon(t_1)$ and $X_\epsilon(t_2)$ are $\lambda|t_1-t_2|$-interleaved.
+\end{lemma}
+
+The proof relies on careful analysis of the Čech complex construction and properties of metric distortion. This allows us to establish:
+
+\begin{lemma}[Functorial Interleaving]
+The persistence modules $\{H_k(X_\epsilon(t))\}_{\epsilon\geq 0}$ and $\{H_k(X_\epsilon(t'))\}_{\epsilon\geq 0}$ are $\lambda|t-t'|$-interleaved for any times $t,t'$.
+\end{lemma}
+
+We implement numerical validation using the following protocol:
+
+1. Generate families of time-varying point clouds in $\mathbb{R}^3$ through rotations and deformations:
+\[P(t) = \{(x_i(t),y_i(t),z_i(t))\}_{i=1}^n\]
+
+2. Compute persistent homology using the Vietoris-Rips construction with varying scale parameters:
+\[VR_\epsilon(P(t)) = \{\sigma \subseteq P(t) \mid \text{diam}(\sigma) \leq 2\epsilon\}\]
+
+3. Calculate explicit interleaving distances between persistence modules at different times:
+\[d_I(H_k(VR_(P(t_1))), H_k(VR_(P(t_2))))\]
+
+The theoretical bounds are validated against benchmark datasets including:
+Rotating tori with varying minor radii
+Time-varying point samples from spheres
+Deforming figure-eight curves
+
+To establish sharpness of our constant $K$, we construct adversarial examples through careful composition of rotation and scaling operations that achieve the theoretical bound up to a factor of $(1-\delta)$ for arbitrary $\delta > 0$.
+
+The final step combines these results through diagram chasing in the category of persistence modules:
+
+\begin{theorem}[Main Result]
+For a $\lambda$-Lipschitz time-varying metric space $M(t)$, the bottleneck distance between persistence diagrams satisfies:
+\[d_B(D_k(M(t_1)), D_k(M(t_2))) \leq K\lambda|t_1-t_2|\]
+where $K$ is a universal constant independent of the metric space.
+\end{theorem}
+
+The proof synthesizes our lemmas through careful analysis of the categorical structure of persistent homology, utilizing the functorial properties established earlier.

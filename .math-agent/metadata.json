@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-02-06T20:47:29.403Z",
+  "generator": "scibook-math-agent",
+  "version": "1.0.0",
+  "topic": "How do persistence modules change when computed at different time points of a continuously evolving metric space?",
+  "title": "Generate a novel mathematical research topic",
+  "tags": [
+    "topology",
+    "persistent-homology",
+    "metric-spaces",
+    "dynamical-systems",
+    "computational-topology"
+  ]
+}

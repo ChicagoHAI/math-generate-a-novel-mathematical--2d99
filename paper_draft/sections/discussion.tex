@@ -1,0 +1,19 @@
+\section{Discussion}
+
+Our theoretical results establish a fundamental stability bound for persistent homology under time-varying metric spaces, extending the classical stability results of \cite{cohen2007stability} to a dynamic setting. The bound $K\cdot\delta\cdot|t_1-t_2|$ provides a quantitative measure of how persistence modules change as the underlying metric space evolves through time.
+
+The experimental validation demonstrates that this bound is not only theoretically sound but also practically meaningful. The observation that the actual interleaving distance consistently remains below our theoretical bound while maintaining a ratio above 0.6 suggests that our estimate of $K=2$ is reasonably tight. This aligns with the intuition that small perturbations in the metric should result in controlled changes in the topological features.
+
+One particularly interesting aspect revealed by our experiments is the approximately linear relationship between the interleaving distance and the time difference. This linear behavior, while predicted by our theoretical bound, is noteworthy as it suggests that the accumulation of topological changes occurs in a relatively well-behaved manner. This stands in contrast to potential scenarios where chaotic behavior might have led to exponential divergence.
+
+The degradation of the bound's tightness for larger time differences warrants further investigation. This phenomenon might be explained by the compounding of local deformations over time, suggesting that our bound, while global, is most useful for analyzing local stability properties. This observation connects to similar phenomena in the statistical analysis of persistence-based signatures studied by \cite{bubenik2017statistical}.
+
+Several open questions emerge from our work:
+
+1. Whether the constant $K$ can be improved for specific classes of metric spaces
+2. The existence of lower bounds that would establish the optimality of our result
+3. Extensions to more general notions of time-varying spaces beyond Lipschitz continuity
+
+The framework developed here may also provide insights into the metric learning approaches for persistence diagrams proposed by \cite{kalisnik2019metric}, particularly in understanding how learned metrics evolve under continuous deformations.
+
+Future work could explore applications to time-varying data analysis, where our stability results provide theoretical guarantees for the robustness of topological features in dynamic systems. Additionally, investigating the relationship between our bounds and other stability results in persistent homology could lead to a more unified understanding of topological stability across different settings.

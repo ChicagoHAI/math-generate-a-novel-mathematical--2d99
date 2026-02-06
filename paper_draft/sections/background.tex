@@ -1,0 +1,29 @@
+\section{Background and Related Work}
+
+\subsection{Mathematical Foundations}
+
+The foundation of persistent homology rests on studying the evolution of topological features across different scales. Given a metric space $(X,d_X)$, we consider a filtration of simplicial complexes $\{X_\epsilon\}_{\epsilon \geq 0}$ where $X_\epsilon \subseteq X_{\epsilon'}$ for $\epsilon \leq \epsilon'$. The $k$-th persistence diagram $\text{Dgm}_k(X)$ encodes the birth and death times of $k$-dimensional homology classes throughout this filtration.
+
+For two persistence diagrams $D_1$ and $D_2$, the bottleneck distance is defined as:
+\[
+d_B(D_1,D_2) = \inf_{\gamma} \sup_{x \in D_1} \|x - \gamma(x)\|_\infty
+\]
+where $\gamma$ ranges over all bijections between the diagrams (including points on the diagonal).
+
+\subsection{Literature Review}
+
+The seminal work of Cohen-Steiner et al. \cite{cohen2007stability} established the fundamental stability theorem for persistence diagrams, showing that for Lipschitz functions $f,g: X \to \mathbb{R}$:
+\[
+d_B(\text{Dgm}(f), \text{Dgm}(g)) \leq \|f-g\|_\infty
+\]
+This result provides the theoretical foundation for our investigation of time-varying metric spaces, as it guarantees the continuity of topological signatures under controlled perturbations.
+
+Building on this stability framework, Bubenik and Dlotko \cite{bubenik2017statistical} introduced persistence intensity functions as a statistical tool for analyzing collections of persistence diagrams. Their work provides essential techniques for quantifying the variability of topological features in time-varying systems, which we extend to our setting of metric space deformations.
+
+Recent developments by Kalisnik and Adams \cite{kalisnik2019metric} have demonstrated how machine learning techniques can be applied to develop optimal metrics for comparing persistence diagrams. Their approach of learning problem-specific metrics informs our construction of specialized distance measures for time-varying persistence diagrams.
+
+\subsection{Connection to Current Work}
+
+Our research extends these foundational results to the setting of time-varying metric spaces. Where previous work considered static metric spaces or simple perturbations, we study the more general case of continuously deforming metric structures. This requires developing new stability results that account for both the traditional persistence structure and the temporal evolution of the underlying space.
+
+The key innovation lies in combining the classical stability results of \cite{cohen2007stability} with techniques for handling parametrized families of metric spaces. We introduce a novel notion of temporal persistence that captures how topological features evolve both across spatial scales and through time, leading to a two-parameter persistence theory that generalizes the classical framework.
